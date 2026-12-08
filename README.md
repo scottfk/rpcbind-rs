@@ -234,7 +234,7 @@ root, with the ebuild in a local repository (here `localrepo`):
 ```sh
 cp -r contrib/gentoo/net-nds /var/db/repos/localrepo/
 echo '=net-nds/rpcbind-1.2.8_p9999 **' > /etc/portage/package.accept_keywords/rpcbind
-echo '>net-nds/rpcbind-1.2.8_p9999' > /etc/portage/package.mask/rpcbind
+echo 'net-nds/rpcbind::gentoo' > /etc/portage/package.mask/rpcbind
 quickpkg --include-config=y net-nds/rpcbind   # C's package, to go back to
 emerge -1 =net-nds/rpcbind-1.2.8_p9999
 rc-service rpcbind restart
@@ -244,7 +244,7 @@ The running rpcbind keeps the old program until it is restarted. A restart loses
 registration, since there are no warm starts. OpenRC restarts the services that need
 rpcbind (`rpc.statd`, `nfs`, `nfsclient`), and they register again. The kernel's
 lockd does not re-register while NFS mounts keep it running, which is true with C as well.
-To go back, use `emerge -1K --getbinpkg=n =net-nds/rpcbind-1.2.8` (from the binary
+To go back, remove `/etc/portage/package.mask/rpcbind`, then use `emerge -1K --getbinpkg=n =net-nds/rpcbind-1.2.8` (from the binary
 package; without `--getbinpkg=n` a binhost's build, with other flags, can win) or
 `emerge -1 =net-nds/rpcbind-1.2.8`. The flags `debug`, `remotecalls`, `systemd`,
 `tcpd` and `warmstarts` are not offered: the port covers the build hydra uses, with
