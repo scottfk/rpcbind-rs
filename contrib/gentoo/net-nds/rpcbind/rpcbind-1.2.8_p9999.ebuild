@@ -1,6 +1,7 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 # 20261123 - Created by Claude (claude.ai, Anthropic) - scottfk
+# 20261208 - Pin by masking net-nds/rpcbind::gentoo instead of a version - Claude - scottfk
 
 # net-nds/rpcbind 1.2.8 with rpcbind and rpcinfo replaced by rpcbind-rs's
 # (a strict-compatibility Rust port that doesn't link libtirpc, built live
@@ -8,9 +9,9 @@
 # and the init script and conf.d are net-nds/rpcbind-1.2.8's, so this
 # installs the same files as the C package built with
 # USE="-debug -remotecalls -systemd -tcpd -warmstarts".
-# rpcbind-rs ports 1.2.8 only; pin it with a package.mask of
-# >net-nds/rpcbind-1.2.8_p9999.  To go back to C:
-# emerge -1 =net-nds/rpcbind-1.2.8, or from a binary package made with
+# rpcbind-rs ports 1.2.8 only; keep Gentoo's builds out with a
+# package.mask of net-nds/rpcbind::gentoo.  To go back to C, remove that
+# mask, then emerge -1 =net-nds/rpcbind-1.2.8, or from a binary package made with
 # quickpkg: emerge -1K --getbinpkg=n =net-nds/rpcbind-1.2.8 (without
 # --getbinpkg=n, a binhost's newer build with other flags can win).
 
@@ -91,6 +92,7 @@ pkg_postinst() {
 	elog "A running rpcbind keeps the old program until it is restarted.  A restart"
 	elog "drops every registration; \"rc-service rpcbind restart\" restarts the NFS"
 	elog "services too, and they register again."
-	elog "To go back, emerge the C release: emerge -1 =net-nds/rpcbind-1.2.8"
+	elog "To go back, remove any package.mask of net-nds/rpcbind::gentoo and"
+	elog "emerge the C release: emerge -1 =net-nds/rpcbind-1.2.8"
 	elog "(or emerge -1K --getbinpkg=n =net-nds/rpcbind-1.2.8 from a quickpkg)."
 }
