@@ -2,6 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 # 20261123 - Created by Claude (claude.ai, Anthropic) - scottfk
 # 20261208 - Pin by masking net-nds/rpcbind::gentoo instead of a version - Claude - scottfk
+# 20261211 - DESCRIPTION under 80 chars - Claude - scottfk
 
 # net-nds/rpcbind 1.2.8 with rpcbind and rpcinfo replaced by rpcbind-rs's
 # (a strict-compatibility Rust port that doesn't link libtirpc, built live
@@ -24,7 +25,7 @@ RUST_MIN_VER="1.88.0"
 
 inherit cargo git-r3
 
-DESCRIPTION="portmap replacement which supports RPC over various protocols (rpcbind-rs programs)"
+DESCRIPTION="portmap replacement supporting RPC over various protocols (rpcbind-rs programs)"
 HOMEPAGE="https://github.com/scottfk/rpcbind-rs https://sourceforge.net/projects/rpcbind/"
 
 EGIT_REPO_URI="https://github.com/scottfk/rpcbind-rs.git"
